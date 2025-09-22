@@ -21,7 +21,7 @@ struct virtual_rtc {
     int id;
 };
 
-static long virtual_rtc_ioctl(struct file* filp, unsigned int cmd, unsigned long arg) {
+/*static long virtual_rtc_ioctl(struct file* filp, unsigned int cmd, unsigned long arg) {
     struct virtual_rtc* dev = filp->private_data;
 
     switch (cmd) {
@@ -55,7 +55,7 @@ static long virtual_rtc_ioctl(struct file* filp, unsigned int cmd, unsigned long
     }
     return 0;
 }
-
+*/
 static ssize_t virtual_rtc_read(struct file* filp, char __user* buf, size_t count, loff_t *f_pos) {
     struct virtual_rtc* dev = filp->private_data;
 
@@ -121,7 +121,7 @@ static const struct file_operations virtual_rtc_fops = {
     .release = virtual_rtc_release,
     .read = virtual_rtc_read,
     .write = virtual_rtc_write,
-    .unlocked_ioctl = virtual_rtc_ioctl,
+  //  .unlocked_ioctl = virtual_rtc_ioctl,
 }; 
 
 static int virtual_rtc_major = 0;
